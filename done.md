@@ -1,5 +1,17 @@
 # Done
 
+### T1. Fix stale README: the sync workflow it describes was removed
+
+`README.md` says `Formula/rtok.rb` is updated by `.github/workflows/sync-rtok.yml`, but that workflow was deleted in commit `dc0bd49` ("Remove unused sync-rtok GitHub Actions workflow") and no `.github` directory exists. The formula is maintained by hand and stays pinned at 0.1.0. Done means: either the automation is restored (sync workflow, or a release hook in rtok) or the README is rewritten to describe the real manual process. While there, confirm which remote is canonical: `origin` points at `listepo/homebrew-tap`, while the README and formula URLs point at the `pyrlyn` org.
+
+The README now says all three files are edited by hand: no release workflow in `pyrlyn/ketch`,
+`pyrlyn/rtok` or `pyrlyn/mailune` writes to the tap (their `release.yml`
+files name no tap or cask), and `scripts/cask.sh` is gone from `pyrlyn/ketch`. The canonical
+remote is `pyrlyn/homebrew-tap`: `listepo/homebrew-tap` redirects to it. The README also states
+that the pinned ketch 0.10.0, mailune 0.1.0 and rtok 0.1.0 releases are no longer published
+(every URL returns 404), so installs fail until the files move to current releases; that move is
+an owner decision and is not part of this task.
+
 ### T3. Add the required project files
 
 The project was missing `AGENTS.md`, `done.md`, `roadmap.md`, `ideas.md`, and `toolchain.md`. Done means: all files exist, with the tap's actual toolchain (brew, git) listed in `toolchain.md`.

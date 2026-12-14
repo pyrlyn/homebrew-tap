@@ -2,16 +2,11 @@
 
 <https://github.com/pyrlyn/homebrew-tap>
 
-Homebrew tap distributing listepo tools: the `ketch` cask (updated by ketch's release workflow) and the `rtok` formula.
+Homebrew tap distributing pyrlyn tools: the `ketch` and `mailune` casks and the `rtok` formula, all maintained by hand.
 
 | # | Status | Priority | Complexity | Readiness | Agent |
 | --- | --- | --- | --- | --- | --- |
-| T1 | todo | P1 | 1 | 0% | |
 | T4 | in progress | P2 | 2 | 70% | Cursor / grok 4.7 |
-
-### T1. Fix stale README: the sync workflow it describes was removed
-
-`README.md` says `Formula/rtok.rb` is updated by `.github/workflows/sync-rtok.yml`, but that workflow was deleted in commit `dc0bd49` ("Remove unused sync-rtok GitHub Actions workflow") and no `.github` directory exists. The formula is maintained by hand and stays pinned at 0.1.0. Done means: either the automation is restored (sync workflow, or a release hook in rtok) or the README is rewritten to describe the real manual process. While there, confirm which remote is canonical: `origin` points at `listepo/homebrew-tap`, while the README and formula URLs point at the `pyrlyn` org.
 
 ### T4. Add rulebook files and formula smoke tests
 
