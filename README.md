@@ -6,12 +6,22 @@ This tap currently ships `Casks/ketch.rb`, `Casks/mailune.rb` (arm64 only) and `
 
 ```bash
 brew tap pyrlyn/tap
-brew install --cask ketch     # existing
-brew install --cask mailune  # arm64 macOS app; no Intel cask
-brew install rtok           # formula synced from pyrlyn/rtok releases
+brew install --cask ketch
+brew install --cask mailune  # disabled until a public release exists
+brew install rtok
 ```
 
-`Casks/ketch.rb` is updated by ketch's release workflow.
-`Formula/rtok.rb` is updated by [.github/workflows/sync-rtok.yml](.github/workflows/sync-rtok.yml):
-it downloads the formula artifact from the latest `pyrlyn/rtok` GitHub Release and opens a PR.
-No `HOMEBREW_TAP_TOKEN` — the workflow runs in this repo with `GITHUB_TOKEN`.
+## How the files are maintained
+
+All three files are edited by hand in this repository. No release workflow in `pyrlyn/ketch`,
+`pyrlyn/rtok` or `pyrlyn/mailune` writes here, and this repository has no sync workflow
+(`scripts/cask.sh`, which once generated `Casks/ketch.rb` in `pyrlyn/ketch`, no longer exists).
+
+Change a `url` or `sha256` only when the matching release asset is published, and take the
+checksum from that asset.
+
+## Status
+
+Only prereleases are published, so the tap pins them: `rtok` 0.19.0-pre.1 (macOS arm64,
+Linux x86_64) and `ketch` 0.0.4 (macOS arm64). The `mailune` cask is disabled: `pyrlyn/mailune`
+is private, so its release assets cannot be downloaded without a GitHub login.

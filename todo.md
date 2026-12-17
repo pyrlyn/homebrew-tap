@@ -1,2 +1,0 @@
-- T1. Fix stale README: the sync workflow it describes was removed
-- T4. Add rulebook files and formula smoke tests
