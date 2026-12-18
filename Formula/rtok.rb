@@ -1,17 +1,18 @@
 class Rtok < Formula
   desc "Token-reduction CLI for AI coding agents: hooks, MCP server and API proxy with pluggable methods"
   homepage "https://github.com/pyrlyn/rtok"
-  version "0.1.0"
+  # Only prereleases of the Kotlin/Native rtok are published; this pins the latest one.
+  version "0.19.0-pre.1"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/pyrlyn/rtok/releases/download/v0.1.0/rtok-aarch64-apple-darwin.tar.xz"
-      sha256 "9c2a95774a3ed0f6a013a104b9b4c338bac52a29b0a32b2c5c89c38d6329d099"
+      url "https://github.com/pyrlyn/rtok/releases/download/v#{version}/rtok-v#{version}-macosArm64.tar.gz"
+      sha256 "9ddd992248f24b12230df46a095be272b0a2132ae94b1d2e375d8f867e6688a2"
     end
   end
   if OS.linux?
     if Hardware::CPU.intel?
-      url "https://github.com/pyrlyn/rtok/releases/download/v0.1.0/rtok-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "5457e0f304bb1047a523d0cd80b702332a1fdf6d5f796b38618c9c8f1077e606"
+      url "https://github.com/pyrlyn/rtok/releases/download/v#{version}/rtok-v#{version}-linuxX64.tar.gz"
+      sha256 "76817875f21716ff4d3888bc4c84659b0282cf0a6ccf63a64856668823ecc089"
     end
   end
 
