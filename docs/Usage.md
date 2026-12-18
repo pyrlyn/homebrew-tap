@@ -32,14 +32,15 @@ one puts on the machine.
 
 ## Smoke tests
 
-[AGENTS.md](../AGENTS.md) gives these commands:
+The `rtok` formula has a `test do` block that runs the installed binary with `--version`:
 
 ```bash
 brew test rtok
-brew test --cask ketch
 ```
 
-Both `test do` blocks run the installed or staged binary with `--version`.
+Casks have no test stanza and `brew test` takes formulae only, so there is no smoke test for
+`ketch` or `mailune`. [AGENTS.md](../AGENTS.md) still lists `brew test --cask ketch`; that command
+does not exist.
 
 ## Maintaining the definitions
 

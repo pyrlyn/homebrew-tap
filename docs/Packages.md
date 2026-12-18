@@ -30,7 +30,8 @@ File: [Casks/ketch.rb](../Casks/ketch.rb)
 - `zap` moves `~/.ketch` to the trash.
 - The caveat tells the user to add `~/.ketch/bin` to `PATH`.
 - `livecheck` follows the latest GitHub release.
-- The `test do` block finds the staged `ketch` binary and runs it with `--version`.
+- It has no `test do` block: a cask has no test stanza, and Homebrew cannot read a cask that
+  contains one.
 
 ```mermaid
 flowchart LR

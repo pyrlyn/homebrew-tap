@@ -32,8 +32,8 @@ definitions only: there is nothing to compile.
   no Intel macOS variant; [done.md](../done.md) task T2 records its removal.
 - The repository has no CI workflow. [plan.md](../plan.md) task T1 records that the workflow that
   used to sync the `rtok` formula was removed, and that the README still describes it.
-- The `test do` blocks in `Casks/ketch.rb` and `Formula/rtok.rb` have not been run with
-  `brew test`; [plan.md](../plan.md) task T4 tracks that.
+- The `test do` block in `Formula/rtok.rb` has not been run with `brew test`;
+  [plan.md](../plan.md) task T4 tracks that. The casks have no test block.
 
 [[Packages]] describes each definition in detail.
 
