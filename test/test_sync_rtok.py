@@ -1,5 +1,6 @@
 """Offline coverage for the RTOK stable update boundary."""
 import hashlib
+import re
 import runpy
 import unittest
 from pathlib import Path
@@ -26,7 +27,8 @@ class SyncRtokTest(unittest.TestCase):
     def test_refresh_both_architectures_and_idempotence(self):
         release, manifest = fixture()
         version, sums = info(release, lambda _: manifest)
-        old = (ROOT / "Formula" / "rtok.rb").read_text().replace('version "0.20.1"', 'version "0.20.0"')
+        old = re.sub(r'^  version "[0-9.]+"$', '  version "0.20.0"',
+                     (ROOT / "Formula" / "rtok.rb").read_text(), flags=re.M)
         result = render(old, version, sums)
         self.assertIn('version "0.20.1"', result)
         for checksum in sums.values():
@@ -52,7 +54,6 @@ class SyncRtokTest(unittest.TestCase):
         formula = (ROOT / "Formula" / "rtok.rb").read_text()
         with self.assertRaisesRegex(ValueError, "downgrade"):
             render(formula, "0.0.1", {})
-        import re
         version = re.search(r'version "([0-9.]+)"', formula)[1]
         with self.assertRaisesRegex(ValueError, "without a version bump"):
             render(formula, version, {"macosArm64": "c" * 64, "linuxX64": "d" * 64})
