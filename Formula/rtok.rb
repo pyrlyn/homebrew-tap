@@ -1,18 +1,18 @@
 class Rtok < Formula
   desc "Token-reduction CLI for AI coding agents"
   homepage "https://github.com/pyrlyn/rtok"
-  version "0.20.0"
+  version "0.20.1"
 
   on_macos do
     depends_on arch: :arm64
     url "https://github.com/pyrlyn/rtok/releases/download/v#{version}/rtok-v#{version}-macosArm64.tar.gz"
-    sha256 "ffe54aa507d33cf430ee20484451e1d06818ff1097ddffbc4607c906145004ce"
+    sha256 "66304183c163271bad8d76dc17d56427a7e2a60e3b58052d70e55d3d0935a852"
   end
 
   on_linux do
     depends_on arch: :x86_64
     url "https://github.com/pyrlyn/rtok/releases/download/v#{version}/rtok-v#{version}-linuxX64.tar.gz"
-    sha256 "349dc41fef8d533d384690a0ce5726b729ebb4682abe6ccc700dbaa9bc00a0cf"
+    sha256 "ad24787fe2c03d003a746e59af97bc3746f8b83ec922572791f26bfa9f579484"
   end
 
   def install
