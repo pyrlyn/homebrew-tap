@@ -17,3 +17,10 @@ A packaging update goes through a pull request in this tap. Run `python3 scripts
 to verify both published archives' digest metadata against `SHA256SUMS`, or add `--apply`
 to update the formula. The updater does not publish a release or push changes.
 Check the formula with `brew test pyrlyn/tap/rtok` after installing it.
+
+## SonarCloud
+
+CI-based static analysis runs with the organization-provided `SONAR_TOKEN` on
+main pushes and same-repository non-Dependabot pull requests. Automatic Analysis
+must be disabled before enabling this workflow. Fork PRs are not given the token.
+No coverage report is imported; existing test gates remain independent.
