@@ -8,10 +8,19 @@ This tap currently ships `Casks/ketch.rb`, `Casks/mailune.rb` (arm64 only) and `
 brew tap pyrlyn/tap
 brew install --cask ketch     # existing
 brew install --cask mailune  # arm64 macOS app; no Intel cask
-brew install rtok           # formula synced from pyrlyn/rtok releases
+brew install pyrlyn/tap/rtok  # Apple Silicon macOS or Linux x64
 ```
 
 `Casks/ketch.rb` is updated by ketch's release workflow.
-`Formula/rtok.rb` is updated by [.github/workflows/sync-rtok.yml](.github/workflows/sync-rtok.yml):
-it downloads the formula artifact from the latest `pyrlyn/rtok` GitHub Release and opens a PR.
-No `HOMEBREW_TAP_TOKEN` — the workflow runs in this repo with `GITHUB_TOKEN`.
+RTOK uses the latest stable [GitHub Release](https://github.com/pyrlyn/rtok/releases/latest).
+A packaging update goes through a pull request in this tap. Run `python3 scripts/sync-rtok.py`
+to verify both published archives' digest metadata against `SHA256SUMS`, or add `--apply`
+to update the formula. The updater does not publish a release or push changes.
+Check the formula with `brew test pyrlyn/tap/rtok` after installing it.
+
+## SonarCloud
+
+CI-based static analysis runs with the organization-provided `SONAR_TOKEN` on
+main pushes and same-repository non-Dependabot pull requests. Automatic Analysis
+must be disabled before enabling this workflow. Fork PRs are not given the token.
+No coverage report is imported; existing test gates remain independent.
