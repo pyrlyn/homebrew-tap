@@ -62,10 +62,12 @@ File: [Casks/mailune.rb](../Casks/mailune.rb)
 
 File: [Formula/rtok.rb](../Formula/rtok.rb)
 
-- Version 0.1.0. Downloads a release tarball from `pyrlyn/rtok`:
-  `rtok-aarch64-apple-darwin.tar.xz` on arm64 macOS and
-  `rtok-x86_64-unknown-linux-gnu.tar.xz` on x86_64 Linux. No other platform has a `url`.
-- Installs the `rtok` binary into `bin`. Files in the tarball other than the README, licence and
-  changelog go to `pkgshare`.
-- `BINARY_ALIASES` is empty for both targets, so no alias symlinks are created.
-- The `test do` block runs `rtok --version`.
+- Version 0.20.1, the latest stable `pyrlyn/rtok` release. Downloads
+  `rtok-v<version>-macosArm64.tar.gz` on arm64 macOS and `rtok-v<version>-linuxX64.tar.gz` on
+  x86_64 Linux; `depends_on arch:` refuses other machines.
+- Installs the `rtok` binary into `bin` and the tarball's `plugins` and `skills` folders into
+  `pkgshare`.
+- The `test do` block checks that `rtok --version` prints `rtok <version>` and that both folders
+  are in `pkgshare`.
+- `scripts/sync-rtok.py` checks the latest stable release's digests against its `SHA256SUMS`;
+  `--apply` writes the new version and checksums into the formula.
