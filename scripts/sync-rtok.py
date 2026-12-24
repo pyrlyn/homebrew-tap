@@ -42,7 +42,8 @@ def release_info(release, fetch_asset):
         if not match or match[2] in sums:
             raise ValueError("Unexpected checksum manifest entry")
         sums[match[2]] = match[1]
-    if set(sums) != set(expected):
+    # The manifest may list more release files (other targets, packages); only ours matter.
+    if not set(expected) <= set(sums):
         raise ValueError("Checksum manifest must cover both expected archives")
     result = {}
     for name, platform in expected.items():
