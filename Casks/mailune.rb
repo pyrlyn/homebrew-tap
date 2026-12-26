@@ -1,9 +1,8 @@
 # macOS arm64 only. There is no Intel cask and no Intel url.
-# No Mailune release is published yet (GitHub releases for pyrlyn/mailune
-# were empty on 2026-10-08). The url names the DMG the desktop release
-# attaches. The checksum below is the sha256 of the literal
-# "mailune-0.1.0-aarch64", and is replaced by the checksum of that DMG
-# when the file exists.
+# Disabled: pyrlyn/mailune is a private repository, so no release asset can be
+# downloaded without a GitHub login. The url and checksum below are
+# placeholders (the sha256 of the literal "mailune-0.1.0-aarch64"); replace
+# both and remove `disable!` once a public DMG exists.
 cask "mailune" do
   version "0.1.0"
   sha256 "09706494ca1d4071dee0b568a209423f60c07e9c1e9b7677b0e6f27429cca101"
@@ -17,6 +16,8 @@ cask "mailune" do
     url :homepage
     strategy :github_latest
   end
+
+  disable! date: "2026-12-17", because: "has no public release: the pyrlyn/mailune repository is private"
 
   depends_on arch: :arm64
 

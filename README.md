@@ -24,3 +24,6 @@ CI-based static analysis runs with the organization-provided `SONAR_TOKEN` on
 main pushes and same-repository non-Dependabot pull requests. Automatic Analysis
 must be disabled before enabling this workflow. Fork PRs are not given the token.
 No coverage report is imported; existing test gates remain independent.
+
+A pull request is scanned once, when it is opened or marked ready for review, and never as a
+draft. Comment `/ci` on it to scan its last commit.
