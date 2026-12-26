@@ -6,12 +6,12 @@ This tap currently ships `Casks/ketch.rb`, `Casks/mailune.rb` (arm64 only) and `
 
 ```bash
 brew tap pyrlyn/tap
-brew install --cask ketch     # existing
-brew install --cask mailune  # arm64 macOS app; no Intel cask
+brew install --cask ketch     # Apple Silicon macOS
 brew install pyrlyn/tap/rtok  # Apple Silicon macOS or Linux x64
 ```
 
-`Casks/ketch.rb` is updated by ketch's release workflow.
+`Casks/ketch.rb` is maintained by hand: ketch's releases do not update it. `Casks/mailune.rb` is
+disabled until Mailune has a public release, so it cannot be installed yet.
 RTOK uses the latest stable [GitHub Release](https://github.com/pyrlyn/rtok/releases/latest).
 A packaging update goes through a pull request in this tap. Run `python3 scripts/sync-rtok.py`
 to verify both published archives' digest metadata against `SHA256SUMS`, or add `--apply`
