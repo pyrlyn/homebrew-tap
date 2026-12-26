@@ -20,7 +20,7 @@ Map of the notes in this vault. The repository root is the vault; notes live in 
 
 ## Work with it
 
-- [[Usage]]: installing from the tap, the smoke tests and how the definitions are maintained.
+- [[Usage]]: installing from the tap, the tests and how the definitions are maintained.
 
 ## Root files
 
