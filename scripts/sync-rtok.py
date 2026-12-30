@@ -38,7 +38,8 @@ def release_info(release, fetch_asset):
         raise ValueError("Checksum manifest digest mismatch")
     sums = {}
     for line in manifest.decode("ascii").splitlines():
-        match = re.fullmatch("(" + DIGEST + ")  ([^/]+)", line)
+        # sha256sum puts "*" before a name it read in binary mode, as it does on Windows.
+        match = re.fullmatch("(" + DIGEST + ") [ *]([^/*]+)", line)
         if not match or match[2] in sums:
             raise ValueError("Unexpected checksum manifest entry")
         sums[match[2]] = match[1]
