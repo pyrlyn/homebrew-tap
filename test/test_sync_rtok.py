@@ -45,6 +45,17 @@ class SyncRtokTest(unittest.TestCase):
         self.assertEqual(version, "0.20.1")
         self.assertEqual(sums, {"macosArm64": "a" * 64, "linuxX64": "b" * 64})
 
+    def test_manifest_may_mark_binary_mode_entries(self):
+        release, _ = fixture()
+        manifest = (
+            f"{'a' * 64}  rtok-v0.20.1-macosArm64.tar.gz\n"
+            f"{'b' * 64}  rtok-v0.20.1-linuxX64.tar.gz\n"
+            f"{'e' * 64} *rtok-v0.20.1-mingwX64.tar.gz\n"
+        ).encode()
+        release["assets"][2]["digest"] = "sha256:" + hashlib.sha256(manifest).hexdigest()
+        _, sums = info(release, lambda _: manifest)
+        self.assertEqual(sums, {"macosArm64": "a" * 64, "linuxX64": "b" * 64})
+
     def test_reject_manifest_without_an_expected_archive(self):
         release, _ = fixture()
         manifest = f"{'a' * 64}  rtok-v0.20.1-macosArm64.tar.gz\n".encode()
