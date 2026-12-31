@@ -22,6 +22,7 @@ Map of the notes in this vault. The repository root is the vault; notes live in 
 
 - [[Usage]]: installing from the tap, the tests and how the definitions are maintained.
 - [[2026-12-27-review-notes|Review notes (Dec 27)]]: remarks from the third code review.
+- [[remaining-work|Remaining work]]: what is left to do, in priority order.
 
 ## Root files
 
