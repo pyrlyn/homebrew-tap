@@ -17,7 +17,8 @@ passes; the Homebrew checks could not run here (no `brew`).
   (does every definition load in Homebrew) nor `python3 -m unittest discover -s test` runs on a pull
   request, so a cask or formula that Homebrew rejects can be merged, and a merge to `main` is what
   `brew update` hands to users. Suggest a macOS job for the first and a Linux job for the second in the
-  shared CI config (the workflows are generated, so not changed here).
+  shared CI config (the workflows are generated, so not changed here). Settled: `tests.yml` has both
+  jobs, see [[Usage#Tests]].
 
 ## `scripts/sync-rtok.py`
 

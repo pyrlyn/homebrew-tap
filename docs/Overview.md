@@ -32,10 +32,12 @@ definitions and one update script: there is nothing to compile.
 
 - All three definitions cover macOS on arm64 only. `rtok` also covers Linux on x86_64. There is
   no Intel macOS variant; [done.md](../done.md) task T2 records its removal.
-- CI runs only a SonarCloud scan ([sonarcloud.yml](../.github/workflows/sonarcloud.yml)), on
-  pushes to `main` and once per pull request, when it is opened or marked ready for review. A
-  `/ci` comment on the pull request scans its last commit. CI does not run the tests in
-  [test/](../test); see [[Usage#Tests]].
+- CI runs on pushes to `main` and once per pull request, when it is opened or marked ready for
+  review. A `/ci` comment on the pull request runs it for the last commit.
+  [tests.yml](../.github/workflows/tests.yml) has two jobs: the tests of `scripts/sync-rtok.py` on
+  Linux, then `brew ruby test/tap_definitions_test.rb` on macOS, which fails when Homebrew rejects a
+  cask or formula; see [[Usage#Tests]]. [sonarcloud.yml](../.github/workflows/sonarcloud.yml) checks
+  the generated workflows and runs a SonarCloud scan.
 - The `test do` block in `Formula/rtok.rb` needs an installed formula and is run by hand. The
   casks have no test block.
 

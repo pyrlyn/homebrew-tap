@@ -34,7 +34,10 @@ installed yet.
 
 ## Tests
 
-CI does not run these; run them before a pull request that changes a definition or the script.
+The [`tests`](../.github/workflows/tests.yml) workflow runs the first and the last command on pushes
+to `main` and once per pull request, when it is opened or marked ready for review; a `/ci` comment
+runs them for the last commit. A Linux job tests the script, then a macOS job loads the definitions.
+The `--downloads` check is run by hand: use it before a pull request that changes a `url` or `sha256`.
 
 ```bash
 brew ruby test/tap_definitions_test.rb                  # every definition loads in Homebrew

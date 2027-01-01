@@ -5,7 +5,7 @@ import (
 	shared "github.com/pyrlyn/ci/steps"
 )
 
-// The only check of this repository.
+// SonarCloud and the check of the generated workflows. The tests are in tests.cue.
 // A pull request starts this once, when it is opened or marked ready for review; drafts and later
 // pushes start nothing. Comment `/ci` or `run ci` on the pull request to run it for the last commit
 // (ci-command.yml). GitHub does not count such a run on the pull request, so `manual-result` copies
